@@ -3,11 +3,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "vitepress build",
+    "build": "node ./_env_check.cjs && vitepress build",
     "dev": "vitepress dev",
     "format": "prettier --write '**/*.{js,ts,css,scss}'",
     "serve": "vitepress serve",
-    "start": "vitepress dev"
+    "start": "vitepress dev",
+    "prebuild": "node ./_env_check.cjs",
+    "postinstall": "node ./_env_check.cjs"
   },
   "dependencies": {
     "@stackblitz/sdk": "^1.9.0"
